@@ -19,12 +19,12 @@ import { HandGestureController } from './gestures.js';
 
 const SUBTITLES = [
   { t: 0.0, cn: '跨年的烟火', en: "New Year's fireworks" },
-  { t: 4.2, cn: '绽放天空', en: 'Blooming in the sky' },
-  { t: 8.0, cn: '我想起我们 最快乐时的笑容', en: 'I think of us, the smile of the happiest moment' },
-  { t: 15.7, cn: '我曾经走过多遥远的路', en: 'What a long way to go' },
-  { t: 19.5, cn: '跨越过多少海洋去看你', en: 'How many oceans have I crossed to see you?' },
-  { t: 22.3, cn: '孤单的黑夜途中', en: 'On the way to the lonely night' },
-  { t: 25.2, cn: '2027 · 只要想着你 我就不会惶恐', en: "2027 · Just think of you, I won't panic" },
+  { t: 3.6531, cn: '绽放天空', en: 'Blooming in the sky' },
+  { t: 6.9523, cn: '我想起我们 最快乐时的笑容', en: 'I think of us, the smile of the happiest moment' },
+  { t: 13.6376, cn: '我曾经走过多遥远的路', en: 'What a long way to go' },
+  { t: 16.9369, cn: '跨越过多少海洋去看你', en: 'How many oceans have I crossed to see you?' },
+  { t: 19.3679, cn: '孤单的黑夜途中', en: 'On the way to the lonely night' },
+  { t: 21.8857, cn: '2027 · 只要想着你 我就不会惶恐', en: "2027 · Just think of you, I won't panic" },
 ];
 
 class FPVFireworksApp {
@@ -619,13 +619,13 @@ class FPVFireworksApp {
       this.director.addShake(this.music.beatPulse * 0.16);
     }
     // Calm, razor-sharp non-glaring bloom during Acts 1-4 flight (`~0.34-0.48`, threshold `0.62`),
-    // then smoothly swells into lush, radiant molten-gold bloom across the entire `25.0s-30.0s` `2027` + waterfall finale!
+    // then smoothly swells into lush, radiant molten-gold bloom across the retimed `2027` + waterfall finale!
     const tLoop = this.director.loopTime;
-    const isFinaleBloom = tLoop >= 25.0;
-    // Ease glow smoothly down during late 28.5s-30.0s fadeout so dying golden embers stay silky round!
-    const lateFade = tLoop > 28.5 ? Math.max(0, 1 - (tLoop - 28.5) / 1.45) : 1.0;
+    const isFinaleBloom = tLoop >= 21.712064;
+    // Retimed glow envelope for the customized 145 BPM timeline (late fade lands just before loop wrap).
+    const lateFade = tLoop > 24.750830 ? Math.max(0, 1 - (tLoop - 24.750830) / 1.258917) : 1.0;
     const climaxBoost =
-      tLoop >= 27.0 && tLoop <= 29.8
+      tLoop >= 23.448502 && tLoop <= 25.879515
         ? 0.14 + 0.14 * lateFade
         : isFinaleBloom
           ? 0.18
