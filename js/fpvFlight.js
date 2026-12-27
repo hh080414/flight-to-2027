@@ -24,8 +24,8 @@ import { WATER_Y } from './skyHorizon.js';
 // 100% WHOLE, BALANCED, AND THOUGHTFULLY COMPOSED INSIDE THE VIEWPORT!
 
 export const LOOP_DURATION = 26.068965517241;
-export const VOCAL_SLOWMO_START = 12.404758;
-export const VOCAL_SLOWMO_END = 13.602900;
+export const VOCAL_SLOWMO_START = 10.749586;
+export const VOCAL_SLOWMO_END = 11.947728;
 
 const FPV_WAYPOINTS = [
   new THREE.Vector3(0, -18, 205),     // 0.00 Low dramatic skim right above the dark mirror bay water!

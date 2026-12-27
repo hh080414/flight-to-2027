@@ -10,47 +10,46 @@
 // Pre-mounts & pre-decodes all <img> layers in DOM so switching photos has 0.0ms decode latency!
 
 const DEFAULT_PHOTO_URLS = [
-  './assets/photos/photo_01.jpg',
-  './assets/photos/photo_02.jpg',
-  './assets/photos/photo_03.jpg',
-  './assets/photos/photo_04.jpg',
-  './assets/photos/photo_05.jpg',
-  './assets/photos/photo_06.jpg',
-  './assets/photos/photo_07.jpg',
-  './assets/photos/photo_08.jpg',
-  './assets/photos/photo_09.jpg',
-  './assets/photos/photo_10.jpg',
-  './assets/photos/photo_11.jpg',
-  './assets/photos/photo_12.jpg',
-  './assets/photos/photo_13.jpg',
-  './assets/photos/photo_14.jpg',
+  './assets/photos/photo_01.webp',
+  './assets/photos/photo_02.webp',
+  './assets/photos/photo_03.webp',
+  './assets/photos/photo_04.webp',
+  './assets/photos/photo_05.webp',
+  './assets/photos/photo_06.webp',
+  './assets/photos/photo_07.webp',
+  './assets/photos/photo_08.webp',
+  './assets/photos/photo_09.webp',
+  './assets/photos/photo_10.webp',
+  './assets/photos/photo_11.webp',
+  './assets/photos/photo_12.webp',
+  './assets/photos/photo_13.webp',
+  './assets/photos/photo_14.webp',
 ];
 
-// Custom 145 BPM grid: t(N) = 0.405974 + N * 0.413793s. New cut times (beats relative to chorus downbeat):
-// 13.6474, 14.4749, 15.3025, 16.1301 (2-beat groove) -> 16.9577, 17.3715, 17.7853, 18.1991, 18.6129,
-// 19.0267, 19.4405, 19.8542, 20.2680, 20.6818 (1-beat drive). Exit on beat #50 at 21.0956s.
-// - Phase 1 (Beats 32..38, 2-beat groove = 0.953s): 15.71 (REF 15.77), 16.66, 17.62, 18.57 (REF 18.60)
-// - Phase 2 (Beats 40..43, 1-beat drive = 0.477s): 19.52, 20.00, 20.48 (snare peak), 20.95
-// - Phase 3 (Beats 44..49, 1-beat kick rush): 21.43, 21.90 (kick), 22.38 (REF 22.40), 22.86, 23.33 (REF 23.37), 23.81
-// - Clean beat-locked exit right on Beat #50 (`24.29s`) -> reveals 4 RISING BEAMS -> Beat #52 (`25.24s`) GIANT 2027!
+// Custom 145 BPM grid: t(N) = 0.405974 + N * 0.413793s.
+// Requested relaxation: photos now hold longer instead of rushing through the final single-beat cuts.
+// - Photo 1: beats 28..30 and Photo 2: beats 30..32 -> 0.828s each.
+// - Photos 3..14: every 1.5 beats (a half-beat-grid / 8th-note accent) -> 0.621s each.
+// - Cuts at grid positions 28, 30, 32, 33.5, 35, 36.5, 38, 39.5, 41, 42.5, 44, 45.5, 47, 48.5.
+// - Last photo is held through Beat #50 at 21.0956s, where the 2027 finale starts unchanged.
 const MONTAGE_CUTS = [
-  { t: 13.6474, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #32 (Bar downbeat & REF_CUT 15.77s!)
-  { t: 14.4749, motion: 'snapIn', tilt: 'l', flash: true },        // Beat #34 (2-beat groove)
-  { t: 15.3025, motion: 'slideL', tilt: 'r', flash: false },       // Beat #36 (2-beat groove)
-  { t: 16.1301, motion: 'punchIn', tilt: 'c', flash: true },       // Beat #38 (REF_CUT 18.60s!)
-  { t: 16.9577, motion: 'snapOut', tilt: 'l', flash: true },       // Beat #40 (Bar downbeat — doubles to 1-beat tempo!)
-  { t: 17.3715, motion: 'slideR', tilt: 'r', flash: false },       // Beat #41
-  { t: 17.7853, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #42 (Exact 20.45s snare peak!)
-  { t: 18.1991, motion: 'snapIn', tilt: 'l', flash: false },       // Beat #43
-  { t: 18.6129, motion: 'snapOut', tilt: 'r', flash: true },       // Beat #44
-  { t: 19.0267, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #45 (Exact 21.88s HUGE kick!)
-  { t: 19.4405, motion: 'slideL', tilt: 'l', flash: true },        // Beat #46 (REF_CUT 22.40s!)
-  { t: 19.8542, motion: 'snapIn', tilt: 'r', flash: false },       // Beat #47
-  { t: 20.2680, motion: 'punchIn', tilt: 'c', flash: true },       // Beat #48 (Bar downbeat, 23.30s kick & REF_CUT 23.37s!)
-  { t: 20.6818, motion: 'finalSnap', tilt: 'final', flash: true }, // Beat #49 -> cleanly exits at Beat #50 (24.29s)!
+  { t: 11.9922, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #28
+  { t: 12.8198, motion: 'snapIn', tilt: 'l', flash: true },        // Beat #30
+  { t: 13.6474, motion: 'slideL', tilt: 'r', flash: false },       // Beat #32
+  { t: 14.2680, motion: 'punchIn', tilt: 'c', flash: true },       // Beat #33.5 (half-beat grid)
+  { t: 14.8887, motion: 'snapOut', tilt: 'l', flash: true },       // Beat #35
+  { t: 15.5094, motion: 'slideR', tilt: 'r', flash: false },       // Beat #36.5
+  { t: 16.1301, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #38
+  { t: 16.7508, motion: 'snapIn', tilt: 'l', flash: false },       // Beat #39.5
+  { t: 17.3715, motion: 'snapOut', tilt: 'r', flash: true },       // Beat #41
+  { t: 17.9922, motion: 'punchIn', tilt: 'punch', flash: true },   // Beat #42.5
+  { t: 18.6129, motion: 'slideL', tilt: 'l', flash: true },        // Beat #44
+  { t: 19.2336, motion: 'snapIn', tilt: 'r', flash: false },       // Beat #45.5
+  { t: 19.8542, motion: 'punchIn', tilt: 'c', flash: true },       // Beat #47
+  { t: 20.4749, motion: 'finalSnap', tilt: 'final', flash: true }, // Beat #48.5 -> held to Beat #50
 ];
 
-export const MONTAGE_START = 13.6474;
+export const MONTAGE_START = 11.9922;
 export const MONTAGE_END = 21.0956;
 // 25ms visual anticipation so perceptual shutter cut lands dead-on the auditory drum transient!
 const VISUAL_LEAD_SEC = 0.025;
